@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Is Hemanshi a Donkey?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            width: 90%;
+            border: 8px dashed #8B4513;
+            position: relative;
+            overflow: hidden;
+            animation: wobble 0.5s infinite alternate;
+        }
+        
+        @keyframes wobble {
+            0% { transform: rotate(-0.5deg); }
+            100% { transform: rotate(0.5deg); }
+        }
+        
+        h1 {
+            color: #8B4513;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0 #ffcc00;
+            letter-spacing: 2px;
+        }
+        
+        .question-box {
+            background-color: #fff9c4;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 5px solid #ff9900;
+            box-shadow: inset 0 0 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        .question {
+            font-size: 2.5rem;
+            color: #8B4513;
+            margin-bottom: 20px;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 25px 50px;
+            font-size: 2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        #yesBtn:hover {
+            background-color: #388E3C;
+            transform: scale(1.1);
+        }
+        
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+        }
+        
+        .no-btn-container {
+            position: relative;
+        }
+        
+        .bounce-area {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            z-index: 1;
+        }
+        
+        .fart-animation {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0;
+            animation: floatUp 2s forwards;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        .donkey-icon {
+            font-size: 5rem;
+            color: #8B4513;
+            margin: 20px 0;
+            animation: donkeyMove 2s infinite alternate;
+        }
+        
+        @keyframes donkeyMove {
+            0% { transform: translateX(-10px) rotate(-5deg); }
+            100% { transform: translateX(10px) rotate(5deg); }
+        }
+        
+        .volume-control {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 50px;
+            width: 80%;
+            max-width: 400px;
+        }
+        
+        .volume-control i {
+            font-size: 1.8rem;
+            color: #8B4513;
+        }
+        
+        #volumeSlider {
+            width: 100%;
+            max-width: 250px;
+        }
+        
+        .sound-note {
+            position: absolute;
+            font-size: 2rem;
+            color: #8B4513;
+            animation: noteFloat 3s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes noteFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #8B4513;
+            font-size: 1.2rem;
+            text-align: center;
+            opacity: 0.8;
+        }
+        
+        /* Result page styles */
+        .result-container {
+            display: none;
+            animation: fadeIn 1s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .result-title {
+            color: #4CAF50;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 #c8e6c9;
+        }
+        
+        .emoji-container {
+            font-size: 5rem;
+            margin: 30px 0;
+            animation: emojiBounce 1s infinite alternate;
+        }
+        
+        @keyframes emojiBounce {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+        
+        .back-btn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        .back-btn:hover {
+            background-color: #6e3810;
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 20px 40px;
+                font-size: 1.5rem;
+            }
+            
+            .buttons {
+                gap: 20px;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="mainPage">
+            <h1>THE ULTIMATE QUESTION</h1>
+            
+            <div class="donkey-icon">
+                <i class="fas fa-horse-head"></i>
+            </div>
+            
+            <div class="question-box">
+                <div class="question">Is Hemanshi a donkey?</div>
+                <div class="donkey-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button id="yesBtn" class="btn">
+                    <i class="fas fa-check-circle"></i> YES
+                </button>
+                
+                <div class="no-btn-container">
+                    <div class="bounce-area" id="bounceArea"></div>
+                    <button id="noBtn" class="btn">
+                        <i class="fas fa-times-circle"></i> NO
+                    </button>
+                </div>
+            </div>
+            
+            <div class="volume-control">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                <i class="fas fa-volume-down"></i>
+            </div>
+            
+            <div class="footer">
+                <p>Warning: This website contains fart sounds. Use headphones at your own risk!</p>
+            </div>
+        </div>
+        
+        <div id="resultPage" class="result-container">
+            <h2 class="result-title">YES! I KNEW IT!</h2>
+            <h3 class="question">You're a donkey! <i class="fas fa-horse-head"></i></h3>
+            
+            <div class="emoji-container">
+                <i class="fas fa-poo"></i>
+                <i class="fas fa-horse-head"></i>
+                <i class="fas fa-laugh-squint"></i>
+                <i class="fas fa-poo"></i>
+                <i class="fas fa-horse-head"></i>
+            </div>
+            
+            <p style="font-size: 1.8rem; color: #8B4513; margin: 20px 0;">
+                Congratulations! You've discovered the truth about Hemanshi!<br>
+                <span style="font-size: 1.5rem;">(Just kidding, this is all in good fun!)</span>
+            </p>
+            
+            <button id="backBtn" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Question
+            </button>
+        </div>
+    </div>
+    
+    <!-- Hidden audio element -->
+    <audio id="fartSound" loop>
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-fart-cartoon-2003.mp3" type="audio/mpeg">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-wet-fart-2001.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="fartSound2">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-wet-fart-2001.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="fartSound3">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-cartoon-fart-2002.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Get DOM elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const bounceArea = document.getElementById('bounceArea');
+        const mainPage = document.getElementById('mainPage');
+        const resultPage = document.getElementById('resultPage');
+        const backBtn = document.getElementById('backBtn');
+        const fartSound = document.getElementById('fartSound');
+        const fartSound2 = document.getElementById('fartSound2');
+        const fartSound3 = document.getElementById('fartSound3');
+        const volumeSlider = document.getElementById('volumeSlider');
+        
+        // Set initial volume
+        let volume = volumeSlider.value / 100;
+        updateVolume();
+        
+        // Play background fart sound
+        function playBackgroundSound() {
+            fartSound.volume = volume * 0.5; // Background sound at half volume
+            fartSound.loop = true;
+            fartSound.play().catch(e => console.log("Autoplay prevented, user interaction needed"));
+        }
+        
+        // Play random fart sound
+        function playRandomFart() {
+            const sounds = [fartSound2, fartSound3];
+            const randomSound = sounds[Math.floor(Math.random() * sounds.length)];
+            randomSound.volume = volume;
+            randomSound.currentTime = 0;
+            randomSound.play();
+            
+            // Create fart animation
+            createFartAnimation();
+        }
+        
+        // Create visual fart animation
+        function createFartAnimation() {
+            const container = document.querySelector('.container');
+            const fartEmoji = document.createElement('div');
+            fartEmoji.className = 'fart-animation';
+            fartEmoji.innerHTML = '💨';
+            fartEmoji.style.left = `${Math.random() * 80 + 10}%`;
+            fartEmoji.style.fontSize = `${Math.random() * 2 + 2}rem`;
+            
+            container.appendChild(fartEmoji);
+            
+            // Remove after animation completes
+            setTimeout(() => {
+                fartEmoji.remove();
+            }, 2000);
+        }
+        
+        // Create floating music notes
+        function createMusicNotes() {
+            const body = document.querySelector('body');
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const note = document.createElement('div');
+                    note.className = 'sound-note';
+                    note.innerHTML = '♫';
+                    note.style.left = `${Math.random() * 100}vw`;
+                    note.style.animationDelay = `${Math.random() * 5}s`;
+                    
+                    body.appendChild(note);
+                    
+                    // Remove after animation completes
+                    setTimeout(() => {
+                        note.remove();
+                    }, 4000);
+                }, i * 300);
+            }
+        }
+        
+        // Make the "NO" button bounce away from cursor
+        bounceArea.addEventListener('mouseover', function(e) {
+            // Play fart sound when pointer gets near the NO button
+            playRandomFart();
+            
+            // Calculate distance from center of button
+            const buttonRect = noBtn.getBoundingClientRect();
+            const buttonCenterX = buttonRect.left + buttonRect.width / 2;
+            const buttonCenterY = buttonRect.top + buttonRect.height / 2;
+            
+            // Calculate distance from cursor to button center
+            const deltaX = e.clientX - buttonCenterX;
+            const deltaY = e.clientY - buttonCenterY;
+            const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            
+            // Move button away from cursor
+            const moveX = (deltaX / distance) * 50;
+            const moveY = (deltaY / distance) * 50;
+            
+            // Apply the movement with animation
+            noBtn.style.transition = 'transform 0.2s ease-out';
+            noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            
+            // Create fart animation
+            createFartAnimation();
+        });
+        
+        // Reset button position when mouse leaves bounce area
+        bounceArea.addEventListener('mouseleave', function() {
+            noBtn.style.transform = 'translate(0, 0)';
+        });
+        
+        // YES button click handler
+        yesBtn.addEventListener('click', function() {
+            playRandomFart();
+            
+            // Switch to result page after a delay
+            setTimeout(() => {
+                mainPage.style.display = 'none';
+                resultPage.style.display = 'block';
+                
+                // Create more fart animations on result page
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        createFartAnimation();
+                    }, i * 300);
+                }
+            }, 300);
+        });
+        
+        // BACK button click handler
+        backBtn.addEventListener('click', function() {
+            playRandomFart();
+            
+            // Switch back to main page
+            resultPage.style.display = 'none';
+            mainPage.style.display = 'block';
+        });
+        
+        // Update volume when slider changes
+        volumeSlider.addEventListener('input', function() {
+            updateVolume();
+        });
+        
+        // Function to update volume for all sounds
+        function updateVolume() {
+            volume = volumeSlider.value / 100;
+            fartSound.volume = volume * 0.5; // Background sound at half volume
+            fartSound2.volume = volume;
+            fartSound3.volume = volume;
+        }
+        
+        // Start background sound and visual effects on user interaction
+        document.addEventListener('click', function initAudio() {
+            playBackgroundSound();
+            createMusicNotes();
+            
+            // Create music notes periodically
+            setInterval(createMusicNotes, 10000);
+            
+            // Remove event listener after initial interaction
+            document.removeEventListener('click', initAudio);
+        }, { once: true });
+        
+        // Play background sound when page loads (if allowed)
+        window.addEventListener('load', function() {
+            // Try to play sound automatically (may be blocked by browsers)
+            playBackgroundSound().catch(e => {
+                console.log("Autoplay prevented. Waiting for user interaction.");
+            });
+        });
+        
+        // Create initial music notes
+        createMusicNotes();
+    </script>
+</body>
+</html>
